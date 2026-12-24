@@ -1,0 +1,119 @@
+- type: entity
+  name: spot
+  parent: [SimpleMobBase, StripableInventoryBase]
+  id: MobSpot
+  description: I need a good description of this.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _Gearstation/Mobs/Pets/Spot.rsi
+      state: spot
+ 
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 4
+  
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: spot
+      Critical:
+        Base: spot-dead
+      Dead:
+        Base: spot-dead
+  
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      200: Dead
+      
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+        
+  - type: InteractionPopup
+    successChance: 0.8
+    interactSuccessString: petting-success-generic
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+
+  - type: Inventory
+    speciesId: dog
+    templateId: pet
+
+  - type: Blindable
+  - type: Emoting
+  - type: Scent
+  - type: Smeller
+  - type: Physics
+  - type: Hands
+  - type: Cuffable # Yeah, just in case Spot eats the whole kitchen.
+  - type: Dna
+  - type: Fingerprint
+  - type: Puller
+  - type: Stripping
+  - type: InventorySlots
+
+  - type: Body
+    prototype: SpotBody
+    requiredLegs: 1
+
+  - type: ComplexInteraction
+  - type: CanEnterCryostorage
+  - type: JobStatus
+
+
+# Just copied over the smart corgi's and modified it a bit, it should do.
+- type: body
+  id: SpotBody
+  name: spot
+  root: torso
+  slots:
+    torso:
+      part: TorsoAnimal
+      connections:
+      - hand
+      - legs
+      organs:
+        brain: OrganHumanBrain # feels strange but it is what it is
+        eyes: OrganHumanEyes # Starlight - gotta have these to not get blinded by oculine
+        lungs: OrganAnimalLungs # Starlight
+        stomach: OrganAnimalStomach
+        liver: OrganAnimalLiver
+        heart: OrganAnimalHeart
+        kidneys: OrganAnimalKidneys
+    hand:
+      part: SpotMaw
+    legs:
+      part: LegsAnimal
+      connections:
+      - feet
+    feet:
+      part: FeetAnimal
+
+
+
+- type: entity
+  parent: PartAnimal
+  id: SpotMaw
+  categories: [ HideSpawnMenu ]
+  name: spot mouth
+  components:
+  - type: Sprite
+    layers:
+    - state: l_hand
+  - type: BodyPart
+    partType: Hand
+    symmetry: None
