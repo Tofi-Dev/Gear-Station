@@ -184,11 +184,14 @@
     displayName: Back
 
   - name: id
-    slotTexture: id
+    slotTexture: collar
     fullTextureName: template_small
     slotFlags: IDCARD
     slotGroup: SecondHotbar
-    stripTime: 6
+    stripTime: 2
     uiWindowPos: 2,1
     strippingWindowPos: 2,4
     displayName: ID
+    whitelist:
+      tags:
+      - CorgiWearable
